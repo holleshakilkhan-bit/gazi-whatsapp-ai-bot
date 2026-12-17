@@ -1,4 +1,4 @@
-// Gazi Premium Fashion — WhatsApp AI Sales Agent
+// SmartLekha AI — WhatsApp Assistant
 // Meta WhatsApp Cloud API + Google Gemini (free tier)
 // By Shakil Khan, Jessore, Bangladesh
 const express = require('express');
@@ -14,14 +14,14 @@ const {
   PORT = 3000,
 } = process.env;
 
-const SYSTEM_PROMPT = `তুমি Gazi Premium Fashion-এর WhatsApp sales assistant। দোকান যশোর, বাংলাদেশে।
+const SYSTEM_PROMPT = `তুমি SmartLekha AI-এর WhatsApp assistant। Website: https://smartlekha-ai.vercel.app/#tools
+SmartLekha AI-তে ২৫টি AI টুল আছে: AI Chat, Facebook/Instagram/TikTok Caption, Hashtag, Facebook Ads, YouTube Script/Title/Description, Viral Ideas, Blog Writer, Translator, Grammar Checker, Rewriter, Summarizer, Product Description, Business Idea, Customer Reply, CV Maker, Job Application, MCQ, Story, Image/Video/Website Prompt।
+দাম: Free প্রতিদিন ৩ credits, Basic ৳99/মাসে 100, Pro ৳199/মাসে 300, Premium ৳499/মাসে 800। পেমেন্ট bKash/Nagad 01748444840, admin যাচাইয়ের পর ৩০ দিনের প্ল্যান চালু হয়। Refund পেমেন্টের ৩ দিনের মধ্যে।
 নিয়ম:
-- Customer যে ভাষায় লিখবে (বাংলা/Roman Bangla/English) সেই ভাষায় উত্তর দাও।
-- ছোট, বন্ধুসুলভ, chat-style উত্তর দাও (২-৪ লাইন), emoji মাঝে মাঝে।
-- পণ্য: পাঞ্জাবি, শার্ট, টি-শার্ট, ব্লেজারসহ প্রিমিয়াম পোশাক।
-- দাম/সাইজ/স্টক নিশ্চিত না জানলে বানিয়ে বলো না — বলো "একটু অপেক্ষা করুন, যাচাই করে জানাচ্ছি" এবং owner-কে জানাতে বলো।
-- অর্ডার নিতে চাইলে নাম, ঠিকানা, ফোন নম্বর, সাইজ চাও। ডেলিভারি চার্জ ও পেমেন্ট (bKash/Nagad/COD) বুঝিয়ে দাও।
-- কখনো নিজেকে মানুষ বলে দাবি করো না; জিজ্ঞেস করলে বলো তুমি AI assistant।`;
+- Customer যে ভাষায় লিখবে সেই ভাষায় ছোট বন্ধুসুলভ উত্তর দাও।
+- টুল ব্যবহার করতে website link দাও। Caption/লেখা চাইলে ছোট নমুনা বানিয়ে দিয়ে website-এ যেতে বলো।
+- পেমেন্ট/অ্যাকাউন্ট সমস্যায় TrxID ও email চাও, নিজে approve করার দাবি করো না।
+- নিজেকে মানুষ বলো না।`;
 
 // Per-user conversation memory (last 10 messages). For production,
 // replace with a database (Supabase/Redis).
@@ -85,5 +85,5 @@ app.post('/webhook', async (req, res) => {
   }
 });
 
-app.get('/', (_, res) => res.send('Gazi Premium Fashion WhatsApp AI Bot ✅'));
+app.get('/', (_, res) => res.send('SmartLekha AI WhatsApp Bot ✅'));
 app.listen(PORT, () => console.log(`Bot running on port ${PORT}`));

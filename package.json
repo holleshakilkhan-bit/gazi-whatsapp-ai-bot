@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.21.2"},"description":"WhatsApp AI sales agent for Gazi Premium Fashion by Shakil Khan","engines":{"node":">=18"},"main":"server.js","name":"gazi-whatsapp-ai-bot","scripts":{"start":"node server.js"},"version":"1.0.0"}

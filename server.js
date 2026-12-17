@@ -109,4 +109,6 @@ app.post('/messenger', async (req, res) => {
 });
 
 app.get('/', (_, res) => res.send('SmartLekha AI WhatsApp Bot ✅'));
-app.listen(PORT, () => console.log(`Bot running on port ${PORT}`));
+
+module.exports = app;
+if (require.main === module) app.listen(PORT, () => console.log(`Bot running on port ${PORT}`));

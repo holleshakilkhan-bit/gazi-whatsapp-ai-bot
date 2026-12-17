@@ -85,5 +85,28 @@ app.post('/webhook', async (req, res) => {
   }
 });
 
+
+// Messenger + Instagram DM
+async function sendMessenger(id, text) {
+  const r = await fetch(`https://graph.facebook.com/v21.0/me/messages?access_token=${process.env.PAGE_ACCESS_TOKEN}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ recipient: { id }, message: { text } }) });
+  if (!r.ok) console.error('Messenger send failed', r.status);
+}
+app.get('/messenger', (req, res) => {
+  const { 'hub.mode': m, 'hub.verify_token': t, 'hub.challenge': c } = req.query;
+  if (m === 'subscribe' && t === VERIFY_TOKEN) return res.status(200).send(c);
+  return res.sendStatus(403);
+});
+app.post('/messenger', async (req, res) => {
+  res.sendStatus(200);
+  try {
+    const ev = req.body?.entry?.[0]?.messaging?.[0];
+    if (!ev?.message?.text) return;
+    const reply = await askGemini(ev.sender.id, ev.message.text);
+    await sendMessenger(ev.sender.id, reply || 'দুঃখিত, একটু পরে চেষ্টা করুন।');
+  } catch (e) { console.error(e); }
+});
+
 app.get('/', (_, res) => res.send('SmartLekha AI WhatsApp Bot ✅'));
 app.listen(PORT, () => console.log(`Bot running on port ${PORT}`));
